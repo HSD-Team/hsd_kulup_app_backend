@@ -1,0 +1,11 @@
+# Docker image'ına girmeyecek dosyalar. "**/" ile başlayan desenler her klasörde eşleşir.
+.git/
+.github/
+.venv/
+**/__pycache__
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+**/*.db
+tests/

@@ -1,0 +1,2 @@
+# Linux'ta çalışan betikler Windows satır sonuyla (CRLF) bozulmasın.
+*.sh text eol=lf

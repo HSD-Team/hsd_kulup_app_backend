@@ -1,0 +1,34 @@
+# API ile PostgreSQL'i birlikte çalıştırır:  docker compose up --build -d
+# Önce .env dosyası olmalı:  copy .env.example .env
+# Örnek veriler için:  docker compose exec api python -m app.seed
+# Yedek almak için:    docker compose exec db pg_dump -U postgres hsd > yedek.sql
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: hsd
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hsd"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # .env'deki SQLite adresinin yerine Docker'daki PostgreSQL kullanılır.
+      DATABASE_URL: postgresql+psycopg://postgres:dev@db:5432/hsd
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

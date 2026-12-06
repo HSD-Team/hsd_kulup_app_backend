@@ -1,0 +1,6 @@
+Veritabanı migration'ları (Alembic).
+
+Modeli değiştirdikten sonra:
+    .venv\Scripts\alembic revision --autogenerate -m "ne değişti"
+    (alembic/versions altındaki yeni dosyayı açıp okuyun)
+    .venv\Scripts\alembic upgrade head
